@@ -1,0 +1,45 @@
+= SQL Select and Join
+
+== Select
+
+We all know what select means:
+
+----
+SELECT * FROM Customers
+----
+
+This selects all columns from the Customers table and in a tool like SSMS would simply show the
+results in a grid. Typically you would start to see the results before the query is finished: a query
+on a Customers table with 10 million customers would take some time to complete.
+
+Note that the asterisk (or star) '*' means all **columns** - it does not mean all customers. To specify 
+that we do not want all customers we have to use a WHERE clause.
+
+----
+SELECT * FROM Customers WHERE Age < 25
+----
+
+This limits the result set by age.
+
+We can use AND, OR and BETWEEN.
+
+
+----
+SELECT * FROM Customers WHERE Age <= 25 AND Age >= 18
+----
+
+This is the same as:
+
+----
+SELECT * FROM Customers WHERE Age BETWEEN 18 AND 25
+----
+
+Note that the range for BETWEEN is inclusive: 18 and 25 are included in this case.
+
+----
+SELECT * FROM Customers WHERE NOT Age BETWEEN 18 AND 25
+----
+
+=== Order by
+
+
