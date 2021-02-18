@@ -12,8 +12,9 @@ This selects *all rows* and *all columns* from the Customers table and in a tool
 results in a grid. Typically you would start to see the results before the query is finished: a query
 on a Customers table with 10 million customers would take some time to complete.
 
-Note that the asterisk (or star) '*' means all **columns** - it does not mean all customers. To specify 
-that we do not want all customers we have to use a WHERE clause.
+Note that the asterisk (or star) '*' means all **columns** - it does not mean all customers. Selecting all 
+*rows* is the default with the SQL `SELECT` statement. To specify 
+that we do not want all customers we need to use a WHERE clause.
 
 ----
 SELECT * FROM Customers WHERE Age < 25
@@ -40,6 +41,10 @@ Note that the range for `BETWEEN` is inclusive: 18 and 25 are included in this c
 SELECT * FROM Customers WHERE NOT Age BETWEEN 18 AND 25
 ----
 
+== Upper or lowercase?
+
+The reserved words in SQL can be entered in either case but by convention they are written in uppercase.
+
 === Strings
 
 When we selected customers by age, we used numbers in the `WHERE` clause. A surname would typically be a string. Strings need
@@ -51,27 +56,28 @@ SELECT * FROM Customers WHERE Surname = 'McTarface'
 
 === Operations on strings
 
-----
-SELECT * FROM Customers WHERE Surname = '%McTarface'
-----
+Sql gives us *limited* pattern recognition on strings (although Oracle will allow us to search using full regular expressions using
+`REGEXP_LIKE`).
+
+Standard SQL supports the `LIKE` keyword with `%` matching any number of characters.
 
 ----
+SELECT * FROM Customers WHERE Surname LIKE '%McTarface'
 SELECT * FROM Customers WHERE Surname = '%face'
-----
-
-----
 SELECT * FROM Customers WHERE Surname = 'McTarface%'
-----
-
-----
 SELECT * FROM Customers WHERE Surname = '%Tar%'
-----
-
-----
 SELECT * FROM Customers WHERE LEFT(Surname, 2) = 'Mc'
 ----
 
 === Choosing Columns
+
+All the examples so far have used `*` to select all columns, but more typically we would want to select a subset of the columns
+which we do by providing a comma-separated list of column names.
+
+==== Column aliases
+
+An alias (i.e. a new name) for a column can be provided by giving the new name next to the column name we select (before the comma or
+the `FROM` keyword). The output then shows the new column name.
 
 
 === Order by
