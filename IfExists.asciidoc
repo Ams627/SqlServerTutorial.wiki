@@ -1,0 +1,1 @@
+= Find out if a table/procedure/function/database etc. exists
