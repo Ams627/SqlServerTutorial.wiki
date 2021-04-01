@@ -1,0 +1,55 @@
+= Special Selects
+
+You can just select a value:
+
+----
+SELECT 1
+----
+
+or a string
+
+----
+SELECT 'Hello'
+----
+
+or a mathematical function:
+
+----
+SELECT SQRT(2)
+----
+
+You can create a **new** normal or temporary table using SELECT:
+
+----
+SELECT 1 AS Id INTO #t1
+SELECT 'Hello' AS Greeting INTO GreetingTable
+---
+
+You can then add further rows with `INSERT INTO` as follows:
+
+----
+INSERT INTO GreetingTable SELECT 'Hi'
+----
+
+However, note that a VarChar column has a fixed maximum width and doesn't expand. The statement
+`SELECT 'Hello' AS Greeting INTO GreetingTable` creates a VarChar column with maximum width of 5 so that
+the following statement is an error:
+
+----
+INSERT INTO GreetingTable SELECT 'Hi blah-di-blah'
+----
+
+You can use REPLICATE to generate a "wide" column:
+
+----
+SELECT REPLICATE('A', 500) AS Greeting INTO GreetingTable
+----
+
+== Database name and server name
+
+----
+SELECT DB_NAME()
+SELECT @@ServerName
+----
+
+
