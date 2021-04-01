@@ -1,1 +1,29 @@
 = Find out if a table/procedure/function/database etc. exists
+
+== Database
+
+----
+IF EXISTS (SELECT 1 FROM sys.databases WHERE name='MyDb') SELECT 'exists'
+----
+
+or the recommended way:
+
+----
+IF DB_ID('MyDb') IS NOT NULL SELECT 'exists'
+----
+
+== Table
+
+----
+IF OBJECT_ID('dbo.h1') IS NOT NULL SELECT 'Exists'
+IF OBJECT_ID('h1') IS NOT NULL SELECT 'Exists'      -- dbo is assumed
+----
+
+
+== Schema
+
+== Stored Procedure
+
+== User-defined function
+
+== 
