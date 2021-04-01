@@ -1,0 +1,24 @@
+= Stored Procedures
+
+== Simplest Stored Procedures
+
+== Return Value versus "returning a value"
+
+== Parameters
+
+== Result Set
+
+== IF ELSE
+
+== TRY CATCH
+
+== PRINT
+
+== Executing from SSMS
+
+== Executing from C#
+
+== Executing from Excel
+
+== CREATE OR ALTER
+
