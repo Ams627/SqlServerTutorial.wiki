@@ -23,7 +23,7 @@ You can create a **new** normal or temporary table using SELECT:
 ----
 SELECT 1 AS Id INTO #t1
 SELECT 'Hello' AS Greeting INTO GreetingTable
----
+----
 
 You can then add further rows with `INSERT INTO` as follows:
 
