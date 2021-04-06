@@ -1,0 +1,109 @@
+= What to do first
+
+* You should install Microsoft Sql Server Management Studio. It is free.
+* You should install Visual Studio for some of the C# examples.
+* You should make sure you can find `sqlcmd.exe` and `sqllocaldb.exe`. These are required for some 
+of the examples.
+
+== Local DB
+
+SQL Server is a server-based SQL database system and as such normally requires a separate database 
+server. However, Microsoft provide SQL LocalDB for development purposes and it is very handy for
+learning purposes too.
+
+It allows you to create databases and tables and run queries against them on your local PC.
+
+To create a local database, find the `SQLLocalDb.exe` executable and start a command prompt, git-bash
+or powershell and give the following commmands:
+
+----
+sqllocaldb create MyDb
+sqllocaldb start MyDb
+----
+
+You should then be able to use `SqlCmd.exe` as follows:
+
+----
+sqlcmd -S (localdb)\MyDbInstance
+----
+
+**Note that if you are using git-bash you need to put single quotes around `(localdb)\MyDbInstance` because of 
+the backslash.**
+
+== Exiting sqlcmd.exe
+
+To exit, type `quit` and press enter.
+
+== Connecting
+
+As you have already seen, you can connect with `sqlcmd.exe`. Once you are connected you should
+see the `1>` prompt at which you can type a command. If you type the following:
+
+----
+SELECT db_name()
+GO
+----
+
+you will see the following result:
+
+----
+--------------------
+master
+----
+
+MyDbMyDbInstance is a database instance, not a database. As such, it consists of the master database and
+any databases you create.
+
+== Creating a database
+
+Databases are created by issuing the CREATE DATABASE command:
+
+----
+CREATE DATABASE db1
+----
+
+You can then issue the `USE` command to set the default database:
+
+----
+USE db1
+----
+
+The default database is always called master: you cannot change this. All other databases belong to master
+and cannot belong to any other database.
+
+We can see all databases by giving the following SQL command
+
+----
+SELECT * FROM Sys.Databases
+----
+
+== Removing a database
+
+We can remove a database with `DROP`. ** Note that this is a "dangerous" command and all data in the database
+will be deleted**.
+
+----
+DROP DATABASE db1
+----
+
+== Connecting to a specific database
+
+We can connect to a specific database (i.e. not `master`) by giving the following `SQLCmd.exe` command:
+
+----
+sqllocaldb -S (localdb)\MyDbInstance -d db1
+----
+
+== Running a query 
+
+To run a query using SQLCmd.exe issue the following command:
+
+----
+sqlcmd -S (localdb)\db1 -d db1 -Q 'SELECT * FROM Employees'
+----
+
+This command uses the `-Q` option and will exit `sqlcmd.exe` as soon as the database
+command has completed. If you want to remain in `sqlcmd.exe` use `-q` instead of `-Q`.
+
+== Using SSMS
+

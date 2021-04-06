@@ -1,0 +1,43 @@
+= Table operations
+
+== Simple operations
+
+To create a simple table use the `CREATE TABLE` statement as follows
+
+----
+CREATE TABLE MyTable(id int, name varchar(100))
+----
+
+It is an error if the table already exists. Note that unlike certain other database software T-SQL does
+not support the `CREATE TABLE IF NOT EXISTS` syntax.
+
+If we want to check if the table exists, we need to do the following:
+
+----
+IF OBJECT_ID(N'MyTable', N'U') IS NULL CREATE TABLE MyTable(id int)
+----
+
+A table can be removed with `DROP TABLE`:
+
+----
+DROP TABLE MyTable
+----
+
+This completely removes the table regardless of whether it was full of data or not.
+
+To remove the data from the table but not delete the table we use the DELETE statement:
+
+----
+DELETE MyTable
+----
+
+== Identity
+
+A table can have an auto-incrementing identity column so that we don't need to specify a value
+for this column when inserting data:
+
+CREATE TABLE Persons (
+    Id int NOT NULL AUTO_INCREMENT,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+)
